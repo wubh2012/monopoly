@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101736">
+  <meta name="transport" content="offline">
+  <title>星湾大亨 · 多人地产棋</title>
+  <link rel="icon" href="assets/25.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+  <script defer src="network.js"></script>
+  <script defer src="dice.js"></script>
+  <script defer src="estates.js"></script>
+  <script defer src="client.js"></script>
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <div class="shell">
+    <header>
+      <div class="brand"><img src="assets/25.webp" alt=""><h1>星湾大亨</h1></div>
+      <button id="mode" data-action="new"></button>
+      <div class="controls">
+        <button id="speed" class="control" data-action="speed" aria-label="切换动画速度">1×</button>
+        <button id="sound" class="control" data-action="sound" aria-label="音效"></button>
+        <button class="control" data-action="rules" aria-label="玩法说明"><span data-icon="book"></span><span class="caption">玩法说明</span></button>
+        <button class="control new" data-action="new"><span data-icon="plus"></span>新游戏</button>
+      </div>
+    </header>
+    <main>
+      <section class="board" aria-label="星湾棋盘">
+        <div id="sea"><div id="stage" aria-live="polite"></div></div>
+        <div id="track"></div>
+        <div id="marker" aria-hidden="true"></div>
+      </section>
+      <aside>
+        <section class="panel roster">
+          <div class="section-title">
+            <h2><span data-icon="people"></span>玩家状态</h2>
+            <div id="computer-controls" hidden>
+              <button data-action="pause"></button>
+              <button data-action="skip"></button>
+            </div>
+            <span id="round"></span>
+          </div>
+          <div id="players"></div>
+          <nav class="shortcuts" aria-label="对局分析">
+            <button data-action="forecast"><span data-icon="dice"></span>落点预览</button>
+            <button data-action="market"><span data-icon="blocks"></span>地产总览</button>
+            <button data-action="ranks"><span data-icon="cup"></span>资产排行</button>
+          </nav>
+        </section>
+        <section class="panel record">
+          <div class="section-title"><h2><span data-icon="list"></span>对局动态</h2>
+          <button class="link" data-action="log">查看记录<span data-icon="next"></span></button></div>
+          <div id="log"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <dialog id="popup" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
+
